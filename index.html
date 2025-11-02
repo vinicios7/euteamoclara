@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nem ouse errar</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1e1e2a;
+            overflow: hidden;
+        }
+
+        .senha-container {
+            background: rgba(255, 255, 255, 0);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(66, 66, 66, 0.5);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            opacity: 0;
+            transform: scale(0.7);
+            animation: modalEntrada 0.6s forwards;
+        }
+
+        @keyframes modalEntrada {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .senha-container h1 {
+            margin-bottom: 20px;
+            color: rgb(255, 255, 255);
+            font-size: 24px;
+        }
+
+        input[type="password"] {
+            padding: 12px;
+            width: 80%;
+            max-width: 250px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        input[type="password"]:focus {
+            border-color: #00163b;
+            box-shadow: 0 0 8px rgba(37,117,252,0.5);
+            outline: none;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #3c1f72, #1a072f);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .erro {
+            color: red;
+            margin-top: 15px;
+            display: none;
+            font-weight: bold;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        @media (max-width: 480px) {
+            .senha-container {
+                padding: 30px 20px;
+            }
+            input[type="password"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="senha-container">
+        <h1>Digite a senha</h1>
+        <input type="password" id="senhaInput" placeholder="Senha">
+        <br>
+        <button onclick="verificarSenha()">Entrar</button>
+        <div class="erro" id="erroMsg">Senha incorreta!</div>
+    </div>
+
+    <script>
+        function verificarSenha() {
+            const senha = document.getElementById("senhaInput").value;
+            const erro = document.getElementById("erroMsg");
+            if (senha === "2304") {
+                window.location.href = "segredo.html";
+            } else {
+                erro.style.display = "block";
+                erro.classList.remove("shake");
+                void erro.offsetWidth;
+                erro.classList.add("shake");
+            }
+        }
+    </script>
+</body>
+</html>
